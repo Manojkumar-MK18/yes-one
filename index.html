@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YesHire — Say YES to the Right Fit</title>
+<meta name="description" content="AI-powered job exam platform. Prove your skill, top the leaderboard, get hired. ₹999/mo for companies. ₹11/exam for candidates. No resumes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- scroll progress -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- cursor follow blob -->
+<div class="cursor-blob" id="cursorBlob" aria-hidden="true"></div>
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="#top" aria-label="YesHire home">
+      <svg class="nav__mark" width="34" height="34" viewBox="0 0 220 220" aria-hidden="true">
+        <path d="M102.566 26.5284C98.6339 20.4905 89.7095 20.4905 85.7773 26.5284L75.0541 42.9962C72.6269 46.7232 67.986 48.3941 63.7049 47.0827L44.7901 41.2867C37.8546 39.1616 31.0184 44.8364 31.9294 51.9623L34.4141 71.3956C34.9766 75.7944 32.5059 80.0256 28.3738 81.7431L10.1203 89.3316C3.42648 92.114 1.87641 100.808 7.20444 105.687L21.7347 118.995C25.0238 122.007 25.8807 126.817 23.8314 130.761L14.7778 148.181C11.4581 154.569 15.9221 162.216 23.1741 162.565L42.9509 163.519C47.4274 163.735 51.2093 166.876 52.2016 171.2L56.586 190.301C58.1935 197.306 66.5799 200.325 72.3626 195.981L88.1333 184.136C91.7029 181.455 96.6405 181.455 100.21 184.136L115.981 195.981C121.763 200.325 130.15 197.306 131.757 190.301L136.142 171.2C137.134 166.876 140.916 163.735 145.392 163.519L165.169 162.565C172.421 162.216 176.885 154.569 173.566 148.181L164.512 130.761C162.463 126.817 163.32 122.007 166.609 118.995L181.139 105.687C186.467 100.808 184.917 92.114 178.223 89.3316C178.223 89.3316 174.58 88.074 172.416 86.9174C164.512 79.8254 216 42.9962 216 42.9962C163.075 62.0437 119.426 126.973 107.655 146.972C104.369 152.551 96.3449 153.749 91.5855 148.932L48.1116 105.012C47.4886 104.383 47.003 103.636 46.682 102.82C46.361 102.004 46.2113 101.133 46.2432 100.26C46.2751 99.3872 46.4878 98.5297 46.8673 97.7382C47.247 96.9463 47.7875 96.2356 48.4549 95.6505L61.5926 84.126C62.7473 83.1137 64.2289 82.5229 65.782 82.4551C67.335 82.3874 68.8648 82.8461 70.108 83.7536L92.2896 99.9262C124.639 62.0437 139.89 54.122 154.51 44.8118C152.109 41.6494 147.851 39.9699 143.553 41.2867L124.639 47.0827C120.357 48.3941 115.717 46.7232 113.289 42.9962L102.566 26.5284Z" fill="currentColor"/>
+      </svg>
+      <span class="nav__brand">YesHire</span>
+    </a>
+
+    <span class="nav__divider" aria-hidden="true"></span>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#how">How&nbsp;it&nbsp;works</a>
+      <a href="#roles">For&nbsp;every&nbsp;role</a>
+      <a href="#dash">Dashboard</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__signin" href="#">Sign in</a>
+      <a class="btn btn--primary btn--sm" href="#cta">
+        <span>Start hiring</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#how">How it works</a>
+    <a href="#roles">For every role</a>
+    <a href="#dash">Dashboard</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#compare">Compare</a>
+    <div class="mobile-menu__divider"></div>
+    <a class="mobile-menu__signin" href="#">Sign in</a>
+    <a class="btn btn--primary" href="#cta">Start hiring →</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="top">
+  <div class="container hero__grid">
+
+    <div class="hero__col-main">
+      <p class="eyebrow reveal" style="--i:0">
+        <span class="eyebrow__dot"></span>
+        AI-Powered Job Exam Platform
+      </p>
+
+      <h1 class="hero__title">
+        <span class="reveal" style="--i:1">Say</span>
+        <span class="reveal" style="--i:2">
+          <span class="yes-wrap">
+            <em>YES</em>
+            <svg class="yes-underline" viewBox="0 0 240 24" aria-hidden="true">
+              <path d="M4 18 C 60 4, 120 4, 180 12 S 230 22, 236 14" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="reveal" style="--i:3">to the</span>
+        <span class="reveal" style="--i:4">right fit.</span>
+      </h1>
+
+      <p class="hero__sub reveal" style="--i:6">
+        Prove your skill. Top the leaderboard. Get hired. <strong>No resumes.</strong> No college pedigree. No ghost applications. Just an exam that proves you can do the job — and a leaderboard that gets you in front of the people hiring.
+      </p>
+
+      <div class="hero__ctas reveal" style="--i:7">
+        <a class="btn btn--primary btn--lg" href="#cta">
+          <span>Start hiring</span>
+          <span class="btn__price">₹999<small>/mo</small></span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#exam-app">
+          <span>Take an exam</span>
+          <span class="btn__price">₹11<small>/exam</small></span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__col-side reveal" style="--i:8" aria-label="Key facts">
+      <div class="fact">
+        <span class="fact__k">Companies pay</span>
+        <span class="fact__v">₹999<small>/mo</small></span>
+      </div>
+      <div class="fact">
+        <span class="fact__k">Candidates pay</span>
+        <span class="fact__v">₹11<small>/exam</small></span>
+      </div>
+      <div class="fact">
+        <span class="fact__k">Roles supported</span>
+        <span class="fact__v">Every role.<br><em>Not just IT.</em></span>
+      </div>
+      <div class="fact">
+        <span class="fact__k">Exam format</span>
+        <span class="fact__v">AI-generated<br><em>Behaviorally scored.</em></span>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="hero__strap" aria-hidden="true">
+    <span>★</span> Built for India <span>★</span> 1,000+ candidates / hour <span>★</span> Always-on hiring <span>★</span> Behavioral + technical <span>★</span> 25× cheaper than HackerRank <span>★</span>
+  </div>
+</section>
+
+<!-- ============== MARQUEE ============== -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>NO RESUMES</span><span class="dot">●</span>
+    <span>NO BROKER FEES</span><span class="dot">●</span>
+    <span>NO GHOST APPS</span><span class="dot">●</span>
+    <span>EVERY ROLE</span><span class="dot">●</span>
+    <span>SCORE = APPLICATION</span><span class="dot">●</span>
+    <span>NO RESUMES</span><span class="dot">●</span>
+    <span>NO BROKER FEES</span><span class="dot">●</span>
+    <span>NO GHOST APPS</span><span class="dot">●</span>
+    <span>EVERY ROLE</span><span class="dot">●</span>
+    <span>SCORE = APPLICATION</span><span class="dot">●</span>
+  </div>
+</section>
+
+<!-- ============== PROBLEM ============== -->
+<section class="section section--problem" id="problem">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal">— 01 — The problem</span>
+      <h2 class="reveal" style="--i:1">Hiring is broken.<br><em>On both sides of the table.</em></h2>
+    </header>
+
+    <div class="problem__grid">
+      <div class="problem-col reveal" style="--i:0">
+        <div class="problem-col__head">
+          <span class="problem-col__tag">FOR COMPANIES</span>
+          <h3>Too much noise.<br>Not enough signal.</h3>
+        </div>
+        <ul class="problem-list">
+          <li>
+            <span class="big-num" data-count-target="500">500</span><span class="big-num__plus">+</span>
+            <span class="big-num__d">Resumes per post. <strong>40+ hrs</strong> of screening.</span>
+          </li>
+          <li>
+            <span class="big-num" data-count-target="72">72</span><span class="big-num__plus">%</span>
+            <span class="big-num__d">Of candidates <strong>don't match</strong> what their CV claims.</span>
+          </li>
+          <li>
+            <span class="big-num">₹25K<span class="big-num__plus">+</span></span>
+            <span class="big-num__d">Per month for tools that <strong>only test coders</strong>.</span>
+          </li>
+          <li>
+            <span class="big-num" data-count-target="36">36</span><span class="big-num__plus">d</span>
+            <span class="big-num__d">Average <strong>time-to-hire</strong> in India.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="problem-col problem-col--alt reveal" style="--i:1">
+        <div class="problem-col__head">
+          <span class="problem-col__tag problem-col__tag--coral">FOR CANDIDATES</span>
+          <h3>Talent without<br>access. <em>Still.</em></h3>
+        </div>
+        <ul class="problem-list">
+          <li>
+            <span class="big-num">Zero</span>
+            <span class="big-num__d">Access without a <strong>brand-name college</strong> on your CV.</span>
+          </li>
+          <li>
+            <span class="big-num">₹50K</span>
+            <span class="big-num__d">Average <strong>broker fees</strong> for placement.</span>
+          </li>
+          <li>
+            <span class="big-num">No way</span>
+            <span class="big-num__d">To prove <strong>non-coding skills</strong> directly to a company.</span>
+          </li>
+          <li>
+            <span class="big-num">Weeks</span>
+            <span class="big-num__d">Wasted on <strong>ghost applications</strong> that never reply.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== HOW IT WORKS ============== -->
+<section class="section section--how" id="how">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal kicker--light">— 02 — How it works</span>
+      <h2 class="reveal" style="--i:1">Two flows. <em>One platform.</em></h2>
+    </header>
+
+    <div class="rail reveal" style="--i:0">
+      <div class="rail__label">
+        <span class="rail__num">A</span>
+        <div>
+          <span class="rail__role">Company</span>
+          <span class="rail__hint">Subscribe → publish → rank.</span>
+        </div>
+      </div>
+      <ol class="rail__steps">
+        <li class="rail-step"><span class="rail-step__n">01</span><span class="rail-step__t">Sign up</span><span class="rail-step__d">₹999/mo. Credit card, no procurement.</span></li>
+        <li class="rail-step"><span class="rail-step__n">02</span><span class="rail-step__t">Enter role</span><span class="rail-step__d">Skills, experience, traits.</span></li>
+        <li class="rail-step"><span class="rail-step__n">03</span><span class="rail-step__t">Get exam</span><span class="rail-step__d">AI generates the exam — auto.</span></li>
+        <li class="rail-step"><span class="rail-step__n">04</span><span class="rail-step__t">Publish</span><span class="rail-step__d">Goes live to candidates instantly.</span></li>
+        <li class="rail-step rail-step--cap"><span class="rail-step__n">05</span><span class="rail-step__t">Rank &amp; hire</span><span class="rail-step__d">Leaderboard with hire signals.</span></li>
+      </ol>
+    </div>
+
+    <div class="rail rail--alt reveal" style="--i:1">
+      <div class="rail__label">
+        <span class="rail__num">B</span>
+        <div>
+          <span class="rail__role">Candidate</span>
+          <span class="rail__hint">₹11. 45 minutes. Done.</span>
+        </div>
+      </div>
+      <ol class="rail__steps">
+        <li class="rail-step"><span class="rail-step__n">01</span><span class="rail-step__t">Browse</span><span class="rail-step__d">Open roles. On the app.</span></li>
+        <li class="rail-step"><span class="rail-step__n">02</span><span class="rail-step__t">Pay ₹11</span><span class="rail-step__d">UPI, one tap.</span></li>
+        <li class="rail-step"><span class="rail-step__n">03</span><span class="rail-step__t">Take exam</span><span class="rail-step__d">45 minutes. Anytime.</span></li>
+        <li class="rail-step"><span class="rail-step__n">04</span><span class="rail-step__t">Get score</span><span class="rail-step__d">Instant. Detailed analytics.</span></li>
+        <li class="rail-step rail-step--cap"><span class="rail-step__n">05</span><span class="rail-step__t">Get hired</span><span class="rail-step__d">Top scorer? You're hired.</span></li>
+      </ol>
+    </div>
+
+    <p class="rail__note reveal">
+      No resume. No profile search. <em>Filter candidates by leaderboard.</em> AI adapts the exam format to any role.
+    </p>
+  </div>
+</section>
+
+<!-- ============== EVERY ROLE ============== -->
+<section class="section section--roles" id="roles">
+  <div class="container">
+    <header class="section__head section__head--asym">
+      <span class="kicker reveal">— 03 — Every role</span>
+      <h2 class="reveal" style="--i:1">
+        Not just<br>coders. <em>Every<br>role.</em>
+      </h2>
+      <p class="reveal" style="--i:2">
+        HackerRank tests coders. TestGorilla tests a few non-tech roles. We test <strong>every role you'd ever hire for.</strong>
+      </p>
+    </header>
+
+    <div class="role-grid">
+      <article class="role-card reveal" style="--i:0">
+        <span class="role-card__num">01</span>
+        <h3>Developers</h3>
+        <p>MCQs · coding sandbox · output prediction.</p>
+      </article>
+      <article class="role-card reveal" style="--i:1">
+        <span class="role-card__num">02</span>
+        <h3>Managers</h3>
+        <p>Situational judgment · prioritization · trade-offs.</p>
+      </article>
+      <article class="role-card reveal" style="--i:2">
+        <span class="role-card__num">03</span>
+        <h3>CTOs &amp; Architects</h3>
+        <p>System design · tech-debt trade-offs · scaling cases.</p>
+      </article>
+      <article class="role-card reveal" style="--i:3">
+        <span class="role-card__num">04</span>
+        <h3>UI/UX Designers</h3>
+        <p>Heuristic eval · user-flow critique · craft.</p>
+      </article>
+      <article class="role-card reveal" style="--i:4">
+        <span class="role-card__num">05</span>
+        <h3>QA &amp; Testers</h3>
+        <p>Test-case authoring · edge-case identification.</p>
+      </article>
+      <article class="role-card reveal" style="--i:5">
+        <span class="role-card__num">06</span>
+        <h3>Teachers</h3>
+        <p>Curriculum design · pedagogy · assessment.</p>
+      </article>
+      <article class="role-card reveal" style="--i:6">
+        <span class="role-card__num">07</span>
+        <h3>Sales &amp; BD</h3>
+        <p>Pitch writing · objection handling · negotiation.</p>
+      </article>
+      <article class="role-card reveal" style="--i:7">
+        <span class="role-card__num">08</span>
+        <h3>Business Analysts</h3>
+        <p>Requirements · data interpretation · SQL.</p>
+      </article>
+      <article class="role-card reveal" style="--i:8">
+        <span class="role-card__num">09</span>
+        <h3>HR &amp; Recruiters</h3>
+        <p>JD writing · compliance · interview design.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHY CANDIDATES LOVE ============== -->
+<section class="section section--love-c" id="candidates">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal">— 04 — Candidates</span>
+      <h2 class="reveal" style="--i:1">Why <em>candidates</em><br>love YesHire.</h2>
+    </header>
+
+    <ul class="love-list">
+      <li class="love reveal" style="--i:0">
+        <span class="love__n">01</span>
+        <h3>Less than a samosa.</h3>
+        <p>₹11 per exam. Zero financial risk. One UPI tap. No ₹50K broker fees. No paid placement courses.</p>
+      </li>
+      <li class="love reveal" style="--i:1">
+        <span class="love__n">02</span>
+        <h3>Take it from your bed.</h3>
+        <p>Exam unlocked for 24 hours. Pick YOUR best time — morning, midnight, weekend. No fake sick leave. No commute to Bangalore.</p>
+      </li>
+      <li class="love reveal" style="--i:2">
+        <span class="love__n">03</span>
+        <h3>Score = application.</h3>
+        <p>No resume screening. No rejection emails. Your score IS your application. Top scorer gets the call.</p>
+      </li>
+      <li class="love reveal" style="--i:3">
+        <span class="love__n">04</span>
+        <h3>Tier-3 college? Same exam.</h3>
+        <p>IIT or no-name college — identical exam, identical leaderboard. Skill matters. Pedigree doesn't.</p>
+      </li>
+      <li class="love reveal" style="--i:4">
+        <span class="love__n">05</span>
+        <h3>10 companies, ₹110.</h3>
+        <p>Take 10 exams = apply to 10 companies for the cost of one auto ride. No separate applications. No cover letters.</p>
+      </li>
+      <li class="love reveal" style="--i:5">
+        <span class="love__n">06</span>
+        <h3>Build your portfolio.</h3>
+        <p>Every exam adds to your performance history. Companies see growth, consistency, strengths over time.</p>
+      </li>
+    </ul>
+
+    <blockquote class="pull-quote reveal">
+      <p>“I paid <em>₹11</em>, gave the exam at midnight from my hostel, scored <em>89</em>, and got a call from <em>Razorpay</em> next week.”</p>
+      <footer>— That's the story we're building.</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============== WHY COMPANIES LOVE ============== -->
+<section class="section section--love-co" id="companies">
+  <div class="container">
+    <header class="section__head section__head--light">
+      <span class="kicker kicker--light reveal">— 05 — Companies</span>
+      <h2 class="reveal" style="--i:1">Why <em>companies</em><br>love YesHire.</h2>
+    </header>
+
+    <ul class="love-list love-list--dark">
+      <li class="love reveal" style="--i:0">
+        <span class="love__n">01</span>
+        <h3>A leaderboard, not a pile.</h3>
+        <p>No more reading 500 resumes. Get a ranked list of candidates with scores, behavioral profiles, and hire signals — already sorted.</p>
+      </li>
+      <li class="love reveal" style="--i:1">
+        <span class="love__n">02</span>
+        <h3>40+ hours back, every month.</h3>
+        <p>No scheduling first rounds. No phone screens. No coordination. Exams run 24/7. Results are instant.</p>
+      </li>
+      <li class="love reveal" style="--i:2">
+        <span class="love__n">03</span>
+        <h3>₹999. Not ₹25,000.</h3>
+        <p>25× cheaper than HackerRank. No procurement. Hiring manager subscribes with a credit card. Done.</p>
+      </li>
+      <li class="love reveal" style="--i:3">
+        <span class="love__n">04</span>
+        <h3>Behavioral, not just technical.</h3>
+        <p>Personality traits, decision-making style, leadership patterns. Hire for skill <em>and</em> culture fit.</p>
+      </li>
+      <li class="love reveal" style="--i:4">
+        <span class="love__n">05</span>
+        <h3>Candidates who paid show up.</h3>
+        <p>Anyone who pays ₹11 is serious. No spam applications. No ghost candidates. Quality over quantity.</p>
+      </li>
+      <li class="love reveal" style="--i:5">
+        <span class="love__n">06</span>
+        <h3>Free funnel for your brand.</h3>
+        <p>Every live exam puts your company in front of motivated talent. They learn your vision. You hire the best of them.</p>
+      </li>
+    </ul>
+
+    <blockquote class="pull-quote pull-quote--dark reveal">
+      <p>“342 candidates took your PM exam. Top scorer: <em>Priya S. (87/100)</em>. Subscribe ₹999/mo to view full results.”</p>
+      <footer>— That's the pitch.</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============== SCORING ============== -->
+<section class="section section--scoring">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal">— 06 — Scoring</span>
+      <h2 class="reveal" style="--i:1">Transparent scoring.<br><em>Auto-graded.</em> Beyond resumes.</h2>
+    </header>
+
+    <div class="scoring__grid">
+      <div class="score-block reveal" style="--i:0">
+        <h3 class="score-block__h">How scoring works</h3>
+        <ul class="score-list">
+          <li><span class="score-list__t">MCQs</span><span class="score-list__d">Auto-graded. Compare answer to key.</span><span class="score-list__pts">30</span></li>
+          <li><span class="score-list__t">Coding</span><span class="score-list__d">Sandbox execution + test cases. Partial credit.</span><span class="score-list__pts">20</span></li>
+          <li><span class="score-list__t">Scenarios</span><span class="score-list__d">Keyword-checklist scoring on responses.</span><span class="score-list__pts">15</span></li>
+          <li><span class="score-list__t">Prioritization</span><span class="score-list__d">Spearman rank correlation vs ideal order.</span><span class="score-list__pts">10</span></li>
+          <li><span class="score-list__t">Case study</span><span class="score-list__d">MCQ part (auto) + written part (keyword).</span><span class="score-list__pts">15</span></li>
+          <li><span class="score-list__t">Behavioral</span><span class="score-list__d">SJT ranking + forced-choice + STAR.</span><span class="score-list__pts">10</span></li>
+          <li class="score-list__total"><span class="score-list__t">Total</span><span class="score-list__d"></span><span class="score-list__pts">100</span></li>
+        </ul>
+      </div>
+
+      <div class="score-block reveal" style="--i:1">
+        <h3 class="score-block__h">Behavioral assessment</h3>
+        <ul class="behave-list">
+          <li>
+            <span class="behave-list__n">i.</span>
+            <div>
+              <strong>Situational Judgment (SJT)</strong>
+              <p>Rank 5 responses best-to-worst. Reveals decision-making style.</p>
+            </div>
+          </li>
+          <li>
+            <span class="behave-list__n">ii.</span>
+            <div>
+              <strong>Forced-Choice Pairs</strong>
+              <p>Pick A or B. Maps to trait profile (planning vs. agility, etc.).</p>
+            </div>
+          </li>
+          <li>
+            <span class="behave-list__n">iii.</span>
+            <div>
+              <strong>STAR Written Prompts</strong>
+              <p>Describe past experience. Keyword-scored for structure &amp; depth.</p>
+            </div>
+          </li>
+          <li>
+            <span class="behave-list__n">iv.</span>
+            <div>
+              <strong>Role-Trait Matching</strong>
+              <p>Compare candidate profile to ideal profile for role &amp; company.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DASHBOARD PREVIEW (HIRING SIDE) ============== -->
+<section class="section section--dash" id="dash">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker kicker--light reveal">— 07 — The hiring view</span>
+      <h2 class="reveal" style="--i:1">A leaderboard, not a pile of <em>PDFs</em>.</h2>
+      <p class="section__sub reveal" style="--i:2">Every candidate. Every signal. Ranked. One screen.</p>
+    </header>
+
+    <div class="window reveal">
+      <div class="window__bar">
+        <span class="window__dots"><i></i><i></i><i></i></span>
+        <span class="window__url">yeshire.com / dashboard / exams / pm-101</span>
+        <span class="window__meta">342 candidates · 7d</span>
+      </div>
+      <div class="window__body">
+        <div class="window__header">
+          <div>
+            <h4 class="window__h">Product Manager — Cohort #14</h4>
+            <p class="window__sub">Closed yesterday · Subscription: <span>PRO</span></p>
+          </div>
+          <div class="window__pills">
+            <span class="w-pill w-pill--on">All</span>
+            <span class="w-pill">Strong hire</span>
+            <span class="w-pill">Behavioral fit</span>
+            <span class="w-pill">Top 10%</span>
+          </div>
+        </div>
+
+        <table class="lb">
+          <thead>
+            <tr>
+              <th>#</th><th>Candidate</th><th>Score</th><th>MCQ</th><th>Scenario</th><th>Behavioral</th><th>Time</th><th>Signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="lb-row reveal" style="--i:0">
+              <td><span class="lb__rank lb__rank--1">01</span></td>
+              <td><span class="lb__name">Priya S.</span><span class="lb__loc">Kanpur · IIIT-A</span></td>
+              <td class="lb__score"><strong data-count-target="87">0</strong>/100</td>
+              <td>28<small>/30</small></td>
+              <td>38<small>/45</small></td>
+              <td>18<small>/20</small></td>
+              <td>42m</td>
+              <td><span class="signal signal--strong">Strong hire</span></td>
+            </tr>
+            <tr class="lb-row reveal" style="--i:1">
+              <td><span class="lb__rank">02</span></td>
+              <td><span class="lb__name">Rahul K.</span><span class="lb__loc">Pune · COEP</span></td>
+              <td class="lb__score"><strong data-count-target="79">0</strong>/100</td>
+              <td>26<small>/30</small></td>
+              <td>34<small>/45</small></td>
+              <td>16<small>/20</small></td>
+              <td>51m</td>
+              <td><span class="signal signal--hire">Hire</span></td>
+            </tr>
+            <tr class="lb-row reveal" style="--i:2">
+              <td><span class="lb__rank">03</span></td>
+              <td><span class="lb__name">Ankit M.</span><span class="lb__loc">Indore · DAVV</span></td>
+              <td class="lb__score lb__score--mid"><strong data-count-target="68">0</strong>/100</td>
+              <td>24<small>/30</small></td>
+              <td>28<small>/45</small></td>
+              <td>14<small>/20</small></td>
+              <td>55m</td>
+              <td><span class="signal signal--maybe">Maybe</span></td>
+            </tr>
+            <tr class="lb-row reveal" style="--i:3">
+              <td><span class="lb__rank">04</span></td>
+              <td><span class="lb__name">Neha P.</span><span class="lb__loc">Jaipur · MNIT</span></td>
+              <td class="lb__score lb__score--low"><strong data-count-target="52">0</strong>/100</td>
+              <td>18<small>/30</small></td>
+              <td>22<small>/45</small></td>
+              <td>10<small>/20</small></td>
+              <td>58m</td>
+              <td><span class="signal signal--pass">Pass</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="window__detail">
+          <div class="detail">
+            <header>
+              <div>
+                <h5>Priya S.</h5>
+                <span class="detail__meta">Submission #1 · 42 min · IIIT Allahabad · 2024</span>
+              </div>
+              <span class="signal signal--strong signal--lg">Strong hire · 87/100</span>
+            </header>
+            <div class="bars">
+              <div class="bar"><span class="bar__l">Technical</span><span class="bar__track"><span class="bar__fill" data-progress="78"></span></span><span class="bar__v">78</span></div>
+              <div class="bar"><span class="bar__l">Problem Solving</span><span class="bar__track"><span class="bar__fill" data-progress="88"></span></span><span class="bar__v">88</span></div>
+              <div class="bar"><span class="bar__l">Behavioral Fit</span><span class="bar__track"><span class="bar__fill" data-progress="91"></span></span><span class="bar__v">91</span></div>
+              <div class="bar"><span class="bar__l">Communication</span><span class="bar__track"><span class="bar__fill" data-progress="82"></span></span><span class="bar__v">82</span></div>
+            </div>
+          </div>
+
+          <div class="detail">
+            <header>
+              <div>
+                <h5>Behavioral profile</h5>
+                <span class="detail__meta">Forced-choice + SJT mapping</span>
+              </div>
+            </header>
+            <div class="traits">
+              <div class="trait"><span class="trait__l">Planning</span><span class="trait__track"><span class="trait__needle" data-progress="65"></span></span><span class="trait__r">Agility</span></div>
+              <div class="trait"><span class="trait__l">Collaboration</span><span class="trait__track"><span class="trait__needle" data-progress="78"></span></span><span class="trait__r">Independence</span></div>
+              <div class="trait"><span class="trait__l">Diplomacy</span><span class="trait__track"><span class="trait__needle" data-progress="55"></span></span><span class="trait__r">Directness</span></div>
+              <div class="trait"><span class="trait__l">Detail-oriented</span><span class="trait__track"><span class="trait__needle" data-progress="42"></span></span><span class="trait__r">Big picture</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== EXAM APP PREVIEW (CANDIDATE SIDE) ============== -->
+<section class="section section--exam" id="exam-app">
+  <div class="container exam__grid">
+
+    <div class="exam__copy">
+      <span class="kicker reveal">— 08 — The candidate view</span>
+      <h2 class="reveal" style="--i:1">Open the app.<br><em>Pay ₹11. Take the exam.</em></h2>
+      <p class="reveal" style="--i:2">No commute. No interview lobby. No hours of small talk. Pick your time, prove your skill, climb the leaderboard. From the bus, the hostel, the chai shop — anywhere there's a phone signal.</p>
+
+      <ul class="exam__features reveal" style="--i:3">
+        <li><span class="exam__icon">⏱</span><div><strong>45 minutes.</strong> Pause once. No re-takes.</div></li>
+        <li><span class="exam__icon">🛡</span><div><strong>Anti-cheat.</strong> Tab-switch, gaze, voice — flagged.</div></li>
+        <li><span class="exam__icon">⚡</span><div><strong>Instant score.</strong> Plus a per-question breakdown.</div></li>
+        <li><span class="exam__icon">📈</span><div><strong>Public leaderboard.</strong> See where you stand vs. peers.</div></li>
+      </ul>
+
+      <a class="btn btn--primary btn--lg reveal" style="--i:4" href="#cta">
+        <span>Get the app</span>
+        <span class="btn__price">free</span>
+      </a>
+    </div>
+
+    <div class="exam__device-wrap reveal" style="--i:0">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="phone__status">
+            <span>9:41</span>
+            <span class="phone__status-r">●●● 5G ▮▮</span>
+          </div>
+
+          <div class="phone__app">
+            <div class="examapp__topbar">
+              <div>
+                <span class="examapp__role">Product Manager</span>
+                <span class="examapp__meta">Razorpay · Cohort #14</span>
+              </div>
+              <div class="examapp__timer">
+                <small>Time left</small>
+                <strong id="examTimer">28:14</strong>
+              </div>
+            </div>
+
+            <div class="examapp__progress">
+              <span class="examapp__progress-fill" style="width:48%"></span>
+              <span class="examapp__progress-meta">Question <strong>12</strong> of 25</span>
+            </div>
+
+            <div class="examapp__q">
+              <span class="examapp__qtag">Scenario · 4 pts</span>
+              <h4>Your launch is in 3 weeks. Engineering says they need 5 weeks. PR is locked. What do you do <u>first</u>?</h4>
+            </div>
+
+            <div class="examapp__opts">
+              <label class="examapp__opt">
+                <input type="radio" name="q12">
+                <span class="examapp__optltr">A</span>
+                <span class="examapp__optt">Cut scope to ship the announcement on date.</span>
+              </label>
+              <label class="examapp__opt examapp__opt--selected">
+                <input type="radio" name="q12" checked>
+                <span class="examapp__optltr">B</span>
+                <span class="examapp__optt">Validate the 2-week gap with eng leads, then re-plan.</span>
+              </label>
+              <label class="examapp__opt">
+                <input type="radio" name="q12">
+                <span class="examapp__optltr">C</span>
+                <span class="examapp__optt">Move PR; slip the launch quietly to keep scope.</span>
+              </label>
+              <label class="examapp__opt">
+                <input type="radio" name="q12">
+                <span class="examapp__optltr">D</span>
+                <span class="examapp__optt">Raise to leadership. Wait for direction.</span>
+              </label>
+            </div>
+
+            <div class="examapp__bottom">
+              <button class="examapp__sec">Skip</button>
+              <button class="examapp__cta">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam__chip exam__chip--1">
+        <span class="exam__chip-k">Cost</span>
+        <span class="exam__chip-v">₹11</span>
+      </div>
+      <div class="exam__chip exam__chip--2">
+        <span class="exam__chip-k">Result</span>
+        <span class="exam__chip-v">Instant</span>
+      </div>
+      <div class="exam__chip exam__chip--3">
+        <span class="exam__chip-k">From</span>
+        <span class="exam__chip-v">Anywhere</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== PRICING ============== -->
+<section class="section section--pricing" id="pricing">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal">— 09 — Pricing</span>
+      <h2 class="reveal" style="--i:1">Three plans. <em>No lock-in.</em></h2>
+      <p class="section__sub reveal" style="--i:2">Companies pay monthly. Cancel anytime. Candidates only ever pay ₹11 per exam.</p>
+    </header>
+
+    <div class="pricing-grid">
+      <article class="plan reveal" style="--i:0">
+        <header class="plan__head">
+          <span class="plan__tag">Starter</span>
+          <span class="plan__price">₹499<small>/mo</small></span>
+        </header>
+        <div class="plan__big">
+          <span class="plan__bignum">5</span>
+          <span class="plan__bigsub">job postings<br>per month</span>
+        </div>
+        <ul class="plan__list">
+          <li>AI-generated exams</li>
+          <li>Ranked leaderboard</li>
+          <li>Behavioral insights</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="#cta">Choose Starter →</a>
+      </article>
+
+      <article class="plan plan--pop reveal" style="--i:1">
+        <span class="plan__badge">★ Most chosen</span>
+        <header class="plan__head">
+          <span class="plan__tag">Pro</span>
+          <span class="plan__price">₹999<small>/mo</small></span>
+        </header>
+        <div class="plan__big">
+          <span class="plan__bignum">12</span>
+          <span class="plan__bigsub">job postings<br>per month</span>
+        </div>
+        <ul class="plan__list">
+          <li>Everything in Starter</li>
+          <li>Question-level analytics</li>
+          <li>Multi-recruiter access</li>
+          <li>Priority support · 1-day SLA</li>
+        </ul>
+        <a class="btn btn--lime btn--block" href="#cta">Choose Pro →</a>
+      </article>
+
+      <article class="plan reveal" style="--i:2">
+        <header class="plan__head">
+          <span class="plan__tag">Elite</span>
+          <span class="plan__price">₹1999<small>/mo</small></span>
+        </header>
+        <div class="plan__big">
+          <span class="plan__bignum">30</span>
+          <span class="plan__bigsub">job postings<br>per month</span>
+        </div>
+        <ul class="plan__list">
+          <li>Everything in Pro</li>
+          <li>White-labeled exams</li>
+          <li>API access</li>
+          <li>Dedicated success manager</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="#cta">Choose Elite →</a>
+      </article>
+    </div>
+
+    <p class="pricing__foot reveal">
+      All plans include unlimited exam attempts · 24/7 hiring · instant scoring · GST extra.
+    </p>
+  </div>
+</section>
+
+<!-- ============== COMPARE ============== -->
+<section class="section section--compare" id="compare">
+  <div class="container">
+    <header class="section__head">
+      <span class="kicker reveal">— 10 — vs. the rest</span>
+      <h2 class="reveal" style="--i:1">25× cheaper. <em>10× wider.</em><br>Built for India.</h2>
+    </header>
+
+    <div class="compare reveal">
+      <div class="compare__scroll">
+      <table class="compare-tbl">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="us">YesHire</th>
+            <th>Unstop</th>
+            <th>HackerRank</th>
+            <th>TestGorilla</th>
+            <th>Naukri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="rh">Company price</th>
+            <td class="us"><strong>₹999<small>/mo</small></strong></td>
+            <td>₹25K<small>/event</small></td>
+            <td>$100<small>/mo</small></td>
+            <td>$75<small>/mo</small></td>
+            <td>₹8K<small>/mo</small></td>
+          </tr>
+          <tr>
+            <th class="rh">Candidate cost</th>
+            <td class="us"><strong>₹11<small>/exam</small></strong></td>
+            <td>Free</td><td>Free</td><td>Free</td><td>Free</td>
+          </tr>
+          <tr>
+            <th class="rh">Every role type</th>
+            <td class="us yes">✓ All roles</td>
+            <td>Partial</td>
+            <td>Coders only</td>
+            <td>Limited</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">Always-on hiring</th>
+            <td class="us yes">✓ 24/7</td>
+            <td class="no">Event-based</td>
+            <td class="yes">✓</td>
+            <td class="yes">✓</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">Behavioral assessment</th>
+            <td class="us yes">✓ Built-in</td>
+            <td class="no">✕</td>
+            <td class="no">✕</td>
+            <td>Basic</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">Instant auto-scoring</th>
+            <td class="us yes">✓</td>
+            <td class="no">Manual</td>
+            <td class="yes">✓</td>
+            <td class="yes">✓</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">Direct exam access</th>
+            <td class="us yes">✓ Open</td>
+            <td class="yes">✓</td>
+            <td class="no">✕ invite</td>
+            <td class="no">✕ invite</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">No resume needed</th>
+            <td class="us yes">✓</td>
+            <td class="no">✕</td>
+            <td class="no">✕</td>
+            <td class="no">✕</td>
+            <td class="no">✕</td>
+          </tr>
+          <tr>
+            <th class="rh">Ranked leaderboard</th>
+            <td class="us yes">✓ Auto</td>
+            <td>Partial</td>
+            <td class="yes">✓</td>
+            <td class="yes">✓</td>
+            <td class="no">✕</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section class="cta" id="cta">
+  <div class="container cta__inner">
+    <span class="kicker kicker--light reveal">— Ready —</span>
+    <h2 class="reveal" style="--i:1">
+      Say <span class="yes-wrap"><em>YES</em>
+        <svg class="yes-underline yes-underline--lime" viewBox="0 0 240 24" aria-hidden="true">
+          <path d="M4 18 C 60 4, 120 4, 180 12 S 230 22, 236 14" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg></span><br>to better hiring.
+    </h2>
+
+    <div class="cta__btns reveal" style="--i:2">
+      <a class="btn btn--lime btn--lg" href="#">
+        <span>Start hiring</span>
+        <span class="btn__price">₹999<small>/mo</small></span>
+      </a>
+      <a class="btn btn--outline-light btn--lg" href="#">
+        <span>Get the app</span>
+        <span class="btn__price">₹11<small>/exam</small></span>
+      </a>
+    </div>
+
+    <p class="cta__line reveal" style="--i:3">
+      No credit card required for the first exam · Setup in under 5 minutes
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__big">yeshire.</div>
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="nav__logo" href="#top" aria-label="YesHire home">
+          <svg class="nav__mark" width="24" height="24" viewBox="0 0 220 220" aria-hidden="true">
+            <path d="M102.566 26.5284C98.6339 20.4905 89.7095 20.4905 85.7773 26.5284L75.0541 42.9962C72.6269 46.7232 67.986 48.3941 63.7049 47.0827L44.7901 41.2867C37.8546 39.1616 31.0184 44.8364 31.9294 51.9623L34.4141 71.3956C34.9766 75.7944 32.5059 80.0256 28.3738 81.7431L10.1203 89.3316C3.42648 92.114 1.87641 100.808 7.20444 105.687L21.7347 118.995C25.0238 122.007 25.8807 126.817 23.8314 130.761L14.7778 148.181C11.4581 154.569 15.9221 162.216 23.1741 162.565L42.9509 163.519C47.4274 163.735 51.2093 166.876 52.2016 171.2L56.586 190.301C58.1935 197.306 66.5799 200.325 72.3626 195.981L88.1333 184.136C91.7029 181.455 96.6405 181.455 100.21 184.136L115.981 195.981C121.763 200.325 130.15 197.306 131.757 190.301L136.142 171.2C137.134 166.876 140.916 163.735 145.392 163.519L165.169 162.565C172.421 162.216 176.885 154.569 173.566 148.181L164.512 130.761C162.463 126.817 163.32 122.007 166.609 118.995L181.139 105.687C186.467 100.808 184.917 92.114 178.223 89.3316C178.223 89.3316 174.58 88.074 172.416 86.9174C164.512 79.8254 216 42.9962 216 42.9962C163.075 62.0437 119.426 126.973 107.655 146.972C104.369 152.551 96.3449 153.749 91.5855 148.932L48.1116 105.012C47.4886 104.383 47.003 103.636 46.682 102.82C46.361 102.004 46.2113 101.133 46.2432 100.26C46.2751 99.3872 46.4878 98.5297 46.8673 97.7382C47.247 96.9463 47.7875 96.2356 48.4549 95.6505L61.5926 84.126C62.7473 83.1137 64.2289 82.5229 65.782 82.4551C67.335 82.3874 68.8648 82.8461 70.108 83.7536L92.2896 99.9262C124.639 62.0437 139.89 54.122 154.51 44.8118C152.109 41.6494 147.851 39.9699 143.553 41.2867L124.639 47.0827C120.357 48.3941 115.717 46.7232 113.289 42.9962L102.566 26.5284Z" fill="currentColor"/>
+          </svg>
+          <span class="nav__brand">yeshire</span>
+        </a>
+        <p>Say YES to the right fit. AI-powered exams, ranked leaderboards, every role. Made in India.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="#roles">Every role</a>
+        <a href="#dash">Dashboard</a>
+        <a href="#exam-app">Exam app</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Refund policy</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 YesHire Technologies Pvt. Ltd.</span>
+      <span>Bengaluru · Mumbai</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
